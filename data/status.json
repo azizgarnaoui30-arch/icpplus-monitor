@@ -1,16 +1,16 @@
 {
   "profiles": {
     "client1": {
-      "name": "Cliente 1 - TIE Huellas",
+      "name": "Cliente 1 - Recoger Tarjeta",
       "province": "Barcelona",
-      "procedure_name": "POLICÍA-TOMA DE HUELLAS (EXPEDICIÓN DE TARJETA) INICIAL, RENOVACIÓN, DUPLICADO Y LEY 14/2013",
+      "procedure_name": "POLICÍA-RECOGIDA DE TARJETA DE IDENTIDAD DE EXTRANJERO (TIE)",
       "status": "error",
       "url": null,
-      "last_check": "2026-12-02T13:31:27+00:00",
+      "last_check": "2026-12-02T16:26:04+00:00",
       "logs": [
-        "[13:30:54] Opening ICPPLUS home page...",
-        "[13:31:07] Selecting province 'Barcelona'...",
-        "[13:31:27] Browser/WebDriver error: Message: \nStacktrace:\n#0 0x5b5dd9432f7a <unknown>\n#1 0x5b5dd8c26935 <unknown>\n#2 0x5b5dd8c67dd1 <unknown>\n#3 0x5b5dd8c67fc1 <unknown>\n#4 0x5b5dd8ca6464 <unknown>\n#5 0x5b5dd8ca4ae3 <unknown>\n#6 0x5b5dd8ca43f1 <unknown>\n#7 0x5b5dd8c5ec27 <unknown>\n#8 0x5b5dd8c5df3e <unknown>\n#9 0x5b5dd8c5ea11 <unknown>\n#10 0x5b5dd93f492c <unknown>\n#11 0x5b5dd93f316b <unknown>\n#12 0x5b5dd93dde15 <unknown>\n#13 0x5b5dd93f3d9a <unknown>\n#14 0x5b5dd93c62d9 <unknown>\n#15 0x5b5dd941c648 <unknown>\n#16 0x5b5dd941c7e5 <unknown>\n#17 0x5b5dd9431812 <unknown>\n#18 0x7ad21e2abdeb <unknown>\n#19 0x7ad21e33f4dc <unknown>\n"
+        "[16:25:32] Opening ICPPLUS home page...",
+        "[16:25:44] Selecting province 'Barcelona'...",
+        "[16:26:04] Browser/WebDriver error: Message: \nStacktrace:\n#0 0x55f53ebf2f7a <unknown>\n#1 0x55f53e3e6935 <unknown>\n#2 0x55f53e427dd1 <unknown>\n#3 0x55f53e427fc1 <unknown>\n#4 0x55f53e466464 <unknown>\n#5 0x55f53e464ae3 <unknown>\n#6 0x55f53e4643f1 <unknown>\n#7 0x55f53e41ec27 <unknown>\n#8 0x55f53e41df3e <unknown>\n#9 0x55f53e41ea11 <unknown>\n#10 0x55f53ebb492c <unknown>\n#11 0x55f53ebb316b <unknown>\n#12 0x55f53eb9de15 <unknown>\n#13 0x55f53ebb3d9a <unknown>\n#14 0x55f53eb862d9 <unknown>\n#15 0x55f53ebdc648 <unknown>\n#16 0x55f53ebdc7e5 <unknown>\n#17 0x55f53ebf1812 <unknown>\n#18 0x7405316abdeb <unknown>\n#19 0x74053173f4dc <unknown>\n"
       ]
     },
     "client2": {
@@ -27,5 +27,5 @@
       ]
     }
   },
-  "last_run": "2026-12-02T13:32:04+00:00"
+  "last_run": "2026-12-02T16:26:07+00:00"
 }
