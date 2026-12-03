@@ -1,17 +1,18 @@
+
 """
 monitor.py
-==========
+
 
 ICPPLUS appointment monitor for GitHub Actions.
 
 Runs ONCE per execution (the GitHub Actions cron schedule calls this
 repeatedly). For each client profile in data/profiles.json, it:
 
-  1. Drives a headless Chrome browser through the ICPPLUS "Cita Previa
+    1. Drives a headless Chrome browser through the ICPPLUS "Cita Previa
      Extranjeria" flow for Barcelona (province -> sin certificado ->
      procedure -> calendar).
-  2. Decides whether appointment slots seem to be available.
-  3. If available, sends an email with a direct link and updates
+    2. Decides whether appointment slots seem to be available.
+    3. If available, sends an email with a direct link and updates
      data/status.json so the dashboard (GitHub Pages) shows an alert.
 
 It does NOT solve CAPTCHAs and does NOT submit any booking form - that part
@@ -33,7 +34,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait, Select
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, WebDriverException
-
 
 BASE_URL = "https://sede.administracionespublicas.gob.es/icpplus/index.html"
 
@@ -64,15 +64,14 @@ DEFAULT_NO_SLOTS_PHRASES = [
 
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
-SMTP_USER = os.environ.get("GMAIL_EMAIL", "")        # e.g. realtoreelshorts@gmail.com
-SMTP_PASS = os.environ.get("GMAIL_APP_PASSWORD", "")  # 16-char app password
+SMTP_USER = os.environ.get("GMAIL_EMAIL", "")
+SMTP_PASS = os.environ.get("GMAIL_APP_PASSWORD", "")
 ALERT_TO = os.environ.get("ALERT_EMAIL_TO", "") or SMTP_USER
-
 
 def human_delay(a: float = 0.4, b: float = 1.0) -> None:
     time.sleep(random.uniform(a, b))
 
-
+# --- FIXED: هاذي البلاصة الوحيدة اللي تبدلت ---
 def build_driver() -> webdriver.Chrome:
     options = Options()
     options.add_argument("--headless=new")
@@ -80,25 +79,36 @@ def build_driver() -> webdriver.Chrome:
     options.add_argument("--lang=es-ES")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-gpu")
+    options.add_argument("--disable-extensions")
+    options.add_argument("--disable-software-rasterizer")
     options.add_argument("--disable-blink-features=AutomationControlled")
+    options.add_argument("--disable-features=VizDisplayCompositor")
+    options.add_argument("--user-data-dir=/tmp/chrome-profile")
+    options.add_argument("--remote-debugging-port=9222")
     options.add_argument(
         "user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     )
-    driver = webdriver.Chrome(options=options)
+    options.add_experimental_option("excludeSwitches", ["enable-automation"])
+    options.add_experimental_option("useAutomationExtension", False)
+    options.page_load_strategy = "eager"
+    try:
+        driver = webdriver.Chrome(options=options)
+    except WebDriverException as e:
+        print(f"Chrome start failed with headless=new, retry with classic headless: {e}")
+        options.add_argument("--headless")
+        driver = webdriver.Chrome(options=options)
     driver.set_page_load_timeout(60)
     return driver
-
 
 def wait_and_click(driver, by, value, timeout=20):
     elem = WebDriverWait(driver, timeout).until(EC.element_to_be_clickable((by, value)))
     elem.click()
     return elem
 
-
 def wait_for(driver, by, value, timeout=20):
     return WebDriverWait(driver, timeout).until(EC.presence_of_element_located((by, value)))
-
 
 def check_appointments(driver, profile: dict, log) -> tuple[bool, str]:
     """
@@ -158,7 +168,6 @@ def check_appointments(driver, profile: dict, log) -> tuple[bool, str]:
         log("No calendar element found either - assuming no slots.")
         return False, driver.current_url
 
-
 def send_email(subject: str, body: str) -> None:
     if not SMTP_USER or not SMTP_PASS or not ALERT_TO:
         print("Email not configured - skipping notification.")
@@ -176,11 +185,9 @@ def send_email(subject: str, body: str) -> None:
     except Exception as e:
         print(f"Email send error: {e}")
 
-
 def load_profiles() -> list:
     with open(PROFILES_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
-
 
 def load_status() -> dict:
     if not os.path.exists(STATUS_FILE):
@@ -188,11 +195,9 @@ def load_status() -> dict:
     with open(STATUS_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
-
 def save_status(status: dict) -> None:
     with open(STATUS_FILE, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
-
 
 def run_profile(profile: dict) -> dict:
     """Run one check cycle for one profile, return its status dict."""
@@ -246,7 +251,6 @@ def run_profile(profile: dict) -> dict:
             except Exception:
                 pass
 
-
 def main():
     profiles = load_profiles()
     status = load_status()
@@ -294,7 +298,6 @@ def main():
         print("\n*** AT LEAST ONE PROFILE HAS POSSIBLE SLOTS ***")
     else:
         print("\nNo slots found in this run.")
-
 
 if __name__ == "__main__":
     main()
