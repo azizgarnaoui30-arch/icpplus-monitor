@@ -6,11 +6,11 @@
       "procedure_name": "POLICÍA-RECOGIDA DE TARJETA DE IDENTIDAD DE EXTRANJERO (TIE)",
       "status": "error",
       "url": null,
-      "last_check": "2026-12-05T02:48:49+00:00",
+      "last_check": "2026-12-05T03:46:10+00:00",
       "logs": [
-        "[02:48:16] Opening ICPPLUS home page...",
-        "[02:48:29] Selecting province 'Barcelona'...",
-        "[02:48:49] Browser/WebDriver error: Message: \nStacktrace:\n#0 0x5aaf3fbb708a <unknown>\n#1 0x5aaf3f3aa935 <unknown>\n#2 0x5aaf3f3ebdd1 <unknown>\n#3 0x5aaf3f3ebfc1 <unknown>\n#4 0x5aaf3f42a464 <unknown>\n#5 0x5aaf3f428ae3 <unknown>\n#6 0x5aaf3f4283f1 <unknown>\n#7 0x5aaf3f3e2c27 <unknown>\n#8 0x5aaf3f3e1f3e <unknown>\n#9 0x5aaf3f3e2a11 <unknown>\n#10 0x5aaf3fb78a3c <unknown>\n#11 0x5aaf3fb7727b <unknown>\n#12 0x5aaf3fb61f25 <unknown>\n#13 0x5aaf3fb77eaa <unknown>\n#14 0x5aaf3fb4a3e9 <unknown>\n#15 0x5aaf3fba0758 <unknown>\n#16 0x5aaf3fba08f5 <unknown>\n#17 0x5aaf3fbb5922 <unknown>\n#18 0x7ea2192abdeb <unknown>\n#19 0x7ea21933f4dc <unknown>\n"
+        "[03:45:36] Opening ICPPLUS home page...",
+        "[03:45:49] Selecting province 'Barcelona'...",
+        "[03:46:10] Browser/WebDriver error: Message: \nStacktrace:\n#0 0x62f87692c08a <unknown>\n#1 0x62f87611f935 <unknown>\n#2 0x62f876160dd1 <unknown>\n#3 0x62f876160fc1 <unknown>\n#4 0x62f87619f464 <unknown>\n#5 0x62f87619dae3 <unknown>\n#6 0x62f87619d3f1 <unknown>\n#7 0x62f876157c27 <unknown>\n#8 0x62f876156f3e <unknown>\n#9 0x62f876157a11 <unknown>\n#10 0x62f8768eda3c <unknown>\n#11 0x62f8768ec27b <unknown>\n#12 0x62f8768d6f25 <unknown>\n#13 0x62f8768eceaa <unknown>\n#14 0x62f8768bf3e9 <unknown>\n#15 0x62f876915758 <unknown>\n#16 0x62f8769158f5 <unknown>\n#17 0x62f87692a922 <unknown>\n#18 0x7e2e434abdeb <unknown>\n#19 0x7e2e4353f4dc <unknown>\n"
       ]
     },
     "client2": {
@@ -27,5 +27,5 @@
       ]
     }
   },
-  "last_run": "2026-12-05T02:48:51+00:00"
+  "last_run": "2026-12-05T03:46:12+00:00"
 }
